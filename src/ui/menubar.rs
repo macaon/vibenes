@@ -331,9 +331,5 @@ fn help_menu(ui: &mut egui::Ui, cmds: &mut Vec<UiCommand>) {
             cmds.push(UiCommand::ShowAbout);
             ui.close();
         }
-        if ui.button("GitHub").clicked() {
-            cmds.push(UiCommand::OpenGithub);
-            ui.close();
-        }
     });
 }

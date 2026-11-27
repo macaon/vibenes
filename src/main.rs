@@ -220,19 +220,6 @@ fn describe_mapper(id: u16) -> String {
     format!("{id} ({name})")
 }
 
-/// Best-effort URL launcher. Uses the platform's standard "open"
-/// helper - xdg-open on Linux, open on macOS, start on Windows.
-/// Errors propagate so the caller can surface them in a log line.
-fn open_url(url: &str) -> std::io::Result<()> {
-    #[cfg(target_os = "linux")]
-    let cmd = "xdg-open";
-    #[cfg(target_os = "macos")]
-    let cmd = "open";
-    #[cfg(target_os = "windows")]
-    let cmd = "explorer";
-    std::process::Command::new(cmd).arg(url).spawn().map(|_| ())
-}
-
 /// Parsed command-line arguments. Add fields here when new flags
 /// land - keeping all CLI state in one struct keeps `run()` free of
 /// arg-parsing tangles.
@@ -1357,11 +1344,6 @@ impl App {
                 // menu wired end-to-end so the action surface is
                 // discoverable now.
                 self.show_info_toast("Preferences UI coming soon");
-            }
-            UiCommand::OpenGithub => {
-                if let Err(e) = open_url("https://github.com/macaon/vibenes") {
-                    eprintln!("vibenes: open URL failed: {e:#}");
-                }
             }
             UiCommand::ShowAbout => {
                 self.show_info_toast(format!(
